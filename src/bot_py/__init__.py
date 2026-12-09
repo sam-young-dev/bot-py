@@ -3,6 +3,9 @@ import anthropic
 
 # main(): the chat prompt where you type
 def main() -> None:
+    client = anthropic.Anthropic()
+    history = []
+
     while True:
         try:
             user_text = input("> ")
@@ -12,9 +15,8 @@ def main() -> None:
             case "/exit":
                 break
             case "/reset":
-                break
+                history.clear()
             case _:
-                client = anthropic.Anthropic()
-                run_turn(client, user_text)
+                run_turn(client, history, user_text)
 
                 
